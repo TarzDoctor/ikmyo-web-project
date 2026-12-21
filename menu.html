@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mavi Bahçe | Menü</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container page-shell py-3 py-md-4 d-flex flex-column gap-3 gap-md-4">
+    <header class="site-header glass-panel px-3 px-md-4 py-2">
+      <nav class="navbar navbar-expand-md p-0">
+        <div class="container-fluid p-0 gap-3">
+          <a href="index.html" class="navbar-brand fw-bold m-0">Mavi Bahçe</a>
+
+          <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menüyü Aç/Kapat">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse justify-content-between gap-3 pt-2 pt-md-0" id="mainNav">
+            <ul class="navbar-nav mx-auto gap-2 gap-md-4 align-items-md-center">
+              <li class="nav-item"><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+              <li class="nav-item"><a href="menu.html" class="nav-link active">Menü</a></li>
+              <li class="nav-item"><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
+            </ul>
+
+            <a href="index.html#rezervasyon" class="btn btn-teal px-4 py-2">Rezervasyon</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="d-flex flex-column gap-3 gap-md-4">
+      <section class="section-card glass-panel p-4 p-md-5 d-flex flex-column align-items-center text-center gap-3">
+        <h1 class="hero-title mb-0">Menümüz</h1>
+        <p class="hero-desc mb-0" style="max-width: 640px;">
+          Mevsimlik yerel ürünlerle günlük olarak hazırlanan başlangıçlar, ana yemekler, tatlılar ve özel içeceklerimizi keşfedin.
+        </p>
+      </section>
+
+      <section class="section-card glass-panel p-3 p-md-4 p-lg-5 d-flex flex-column gap-4">
+        <h2 class="section-heading text-center mb-0">Tüm Lezzetler</h2>
+
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <button type="button" class="btn filter-tab active" onclick="kategoriFiltrele('all', this)">Tümü</button>
+          <button type="button" class="btn filter-tab" onclick="kategoriFiltrele('baslangic', this)">Başlangıçlar</button>
+          <button type="button" class="btn filter-tab" onclick="kategoriFiltrele('ana-yemek', this)">Ana Yemekler</button>
+          <button type="button" class="btn filter-tab" onclick="kategoriFiltrele('tatli', this)">Tatlılar</button>
+          <button type="button" class="btn filter-tab" onclick="kategoriFiltrele('icecek', this)">İçecekler</button>
+        </div>
+
+        <div id="detayPaneli"></div>
+
+        <div class="row g-3 g-md-4">
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="baslangic">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/burrata.jpg" class="w-100 h-100 object-fit-cover" alt="Burrata Salata tabağı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Burrata Salata</h3>
+                <p class="card-text product-desc mb-0">Kiraz domates, fesleğen pesto ve balzamik glaze</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Burrata Salata', '290 ₺', 'Günlük taze İtalyan burrata peyniri, tatlı kiraz domatesler, çam fıstıklı pesto ve yıllandırılmış balzamik sos.')">290 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="baslangic">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/humus.jpg" class="w-100 h-100 object-fit-cover" alt="Köz Patlıcan Humus tabağı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Köz Patlıcan Humus</h3>
+                <p class="card-text product-desc mb-0">Tahin, çıtır nohut ve ekşi maya pide ile</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Köz Patlıcan Humus', '240 ₺', 'Odun ateşinde közlenmiş patlıcan, susam tahini, sızma zeytinyağı ve sıcak ekşi maya pide dilimleri.')">240 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="ana-yemek">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/risotto.jpg" class="w-100 h-100 object-fit-cover" alt="Trüflü Risotto tabağı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Trüflü Risotto</h3>
+                <p class="card-text product-desc mb-0">Kremalı Arborio pirinci, siyah trüf yağı ve parmesan</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Trüflü Risotto', '340 ₺', 'Ağır ateşte sebze suyuyla pişirilen Arborio pirinci, taze rendelenmiş 24 aylık parmesan ve siyah trüf yağı ile.')">340 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="ana-yemek">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/somon.jpg" class="w-100 h-100 object-fit-cover" alt="Izgara Somon tabağı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Izgara Somon</h3>
+                <p class="card-text product-desc mb-0">Kuşkonmaz, limonlu tereyağı sos ve bebek patates</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Izgara Somon', '420 ₺', 'Dışı çıtır içi sulu mühürlenmiş Norveç somonu, ızgara kuşkonmaz ve aromatik limonlu tereyağı sosu ile.')">420 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="ana-yemek">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/bonfile.jpg" class="w-100 h-100 object-fit-cover" alt="Dana Bonfile tabağı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Dana Bonfile</h3>
+                <p class="card-text product-desc mb-0">Patates püresi, karamelize arpacık soğan ve demi-glace</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Dana Bonfile', '480 ₺', 'Dinlendirilmiş dana bonfile, ipeksi trüflü patates püresi ve 24 saatlik kemik suyuyla hazırlanan demi-glace sos.')">480 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="tatli">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/cheesecake.jpg" class="w-100 h-100 object-fit-cover" alt="San Sebastian Cheesecake">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">San Sebastian</h3>
+                <p class="card-text product-desc mb-0">Sıcak Belçika çikolata sosu ve orman meyveleri</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('San Sebastian', '210 ₺', 'Karamelize dış yüzeyi ve akışkan kremamsı iç dokusuyla fırından taze çıkan cheesecake, sıcak çikolata sosuyla.')">210 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="tatli">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/tiramisu.jpg" class="w-100 h-100 object-fit-cover" alt="Tiramisu tatlısı">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Tiramisu</h3>
+                <p class="card-text product-desc mb-0">Mascarpone kreması ve özel kavrum espresso</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Tiramisu', '195 ₺', 'Ev yapımı kedi dili bisküvi, taze demlenmiş espresso ve hafif mascarpone kremasının klasik uyumu.')">195 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="icecek">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/limonata.jpg" class="w-100 h-100 object-fit-cover" alt="Lavanta Limonata">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Lavanta Limonata</h3>
+                <p class="card-text product-desc mb-0">Taze sıkılmış limon, lavanta özü ve nane</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Lavanta Limonata', '125 ₺', 'Güneşte olgunlaşmış limonlar, doğal lavanta şurubu ve taze bahçe nanesiyle hazırlanan ferahlatıcı imza içeceğimiz.')">125 ₺</button>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4 menu-kart" data-kategori="icecek">
+            <article class="card product-card h-100 p-3 d-flex flex-column align-items-center text-center gap-3">
+              <figure class="product-thumb mb-0">
+                <img src="img/kahve.jpg" class="w-100 h-100 object-fit-cover" alt="Soğuk Demleme Kahve">
+              </figure>
+              <div class="card-body p-0 d-flex flex-column gap-1 flex-grow-1">
+                <h3 class="card-title product-title mb-0">Soğuk Demleme Kahve</h3>
+                <p class="card-text product-desc mb-0">18 saat soğuk demlenmiş tek kökenli çekirdek</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Soğuk Demleme Kahve', '110 ₺', 'Etiyopya çekirdeklerinden 18 saatte demlenen, yumuşak içimli ve meyvemsi notalara sahip cold brew.')">110 ₺</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer p-4 p-md-5">
+      <div class="row g-4 text-center text-md-start">
+        <div class="col-12 col-md-4 d-flex flex-column gap-2">
+          <h3 class="mb-0">Mavi Bahçe</h3>
+          <p class="mb-0">
+            Taze malzemeler, modern sunumlar ve sıcak bir atmosferle her gün misafirlerimizi ağırlıyoruz.
+            Lezzet dolu anlar için sizi de bekliyoruz.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-2 d-none d-md-flex flex-column gap-2">
+          <h3 class="mb-0">Hızlı Bağlantılar</h3>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="menu.html">Menü</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="index.html#rezervasyon">Rezervasyon</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 d-none d-md-flex flex-column gap-2">
+          <h3 class="mb-0">Çalışma Saatlerimiz</h3>
+          <ul class="list-unstyled d-flex flex-column gap-1 mb-0">
+            <li class="d-flex justify-content-between gap-2"><span>Pazartesi</span><span>09:00 - 17:30</span></li>
+            <li class="d-flex justify-content-between gap-2"><span>Salı</span><span>09:00 - 17:30</span></li>
+            <li class="d-flex justify-content-between gap-2"><span>Çarşamba</span><span>09:00 - 17:30</span></li>
+            <li class="d-flex justify-content-between gap-2"><span>Perşembe</span><span>09:00 - 17:30</span></li>
+            <li class="d-flex justify-content-between gap-2"><span>Cuma</span><span>09:00 - 17:30</span></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-3 d-none d-md-flex flex-column gap-2">
+          <h3 class="mb-0">İletişim</h3>
+          <address class="mb-0">
+            İzmir Konak Meslek Yüksekokulu, 2. İnönü, 1251/2. Sk. No:8, 35320 Konak/İzmir<br>
+            Tel: 444 9 134<br>
+            info@konak.edu.tr
+          </address>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
