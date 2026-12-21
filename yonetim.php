@@ -254,6 +254,12 @@ if ($girisYapildi && file_exists($dosya)) {
                 <tbody>
                   <?php foreach ($kayitlar as $indeks => $satir): ?>
                     <?php $parca = explode(" | ", $satir); ?>
+                    <?php
+                        $date = date("d-m-y",strtotime($parca[6]));
+                        $now = date("d-m-y");
+
+                    ?>
+                    <?php if ($date <= $now): ?>
                     <tr>
                       <td class="fw-semibold"><?php if (isset($parca[1])) { echo $parca[1]; } ?></td>
                       <td><?php if (isset($parca[2])) { echo $parca[2]; } ?></td>
@@ -261,6 +267,7 @@ if ($girisYapildi && file_exists($dosya)) {
                       <td><?php if (isset($parca[4])) { echo $parca[4]; } ?></td>
                       <td><?php if (isset($parca[5])) { echo $parca[5]; } ?> <?php if (isset($parca[6])) { echo $parca[6]; } ?></td>
                       <td><?php if (isset($parca[7])) { echo $parca[7]; } else { echo "-"; } ?></td>
+
                       <td class="text-end">
                         <form method="POST" class="d-inline">
                           <input type="hidden" name="sil_indeks" value="<?= $indeks ?>">
@@ -268,6 +275,7 @@ if ($girisYapildi && file_exists($dosya)) {
                         </form>
                       </td>
                     </tr>
+                  <?php endif; ?>
                   <?php endforeach; ?>
                 </tbody>
               </table>

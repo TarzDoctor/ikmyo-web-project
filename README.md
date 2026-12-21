@@ -1,7 +1,7 @@
 # Mavi Bahçe — Restoran Tanıtım ve Rezervasyon Web Sitesi
 
 **İzmir Konak Meslek Yüksekokulu — Bilgisayar Programcılığı 2. Sınıf**  
-**Ders:** Web Tasarımı Dersi Projesi
+**Ders:** Web Tasarımı
 
 Bu proje, Figma üzerinde hazırlanan masaüstü ve mobil taslakların semantik HTML5, Bootstrap 5, özel CSS3, JavaScript (DOM) ve PHP teknolojileri kullanılarak canlı bir web uygulamasına dönüştürülmesi amacıyla geliştirilmiştir.
 
