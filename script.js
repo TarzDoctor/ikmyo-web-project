@@ -2,11 +2,13 @@ let aktifSlayt = 0;
 
 function slaytDegistir(yon) {
     const slaytlar = document.querySelectorAll(".hero-slide-item");
-    if (slaytlar.length === 0) return;
+    if (slaytlar.length === 0) {
+        return;
+    }
 
     slaytlar[aktifSlayt].classList.add("d-none");
 
-    aktifSlayt = aktifSlayt + yon;
+    aktifSlayt += yon;
     if (aktifSlayt >= slaytlar.length) {
         aktifSlayt = 0;
     }
@@ -17,34 +19,17 @@ function slaytDegistir(yon) {
     slaytlar[aktifSlayt].classList.remove("d-none");
 }
 
-function urunDetayGoster(baslik, fiyat, aciklama) {
-    const detayPaneli = document.getElementById("detayPaneli");
-    if (!detayPaneli) return;
-
-    detayPaneli.innerHTML = `
-        <div class="alert alert-light border shadow-sm rounded-4 d-flex justify-content-between align-items-center mb-0">
-            <div>
-                <h6 class="fw-bold mb-1">${baslik} (${fiyat})</h6>
-                <p class="mb-0 small text-secondary">${aciklama}</p>
-            </div>
-            <button type="button" class="btn-close" aria-label="Kapat" onclick="this.parentElement.remove()"></button>
-        </div>
-    `;
-}
-
 function urunGoster(sira) {
     const urunListesi = document.getElementById("urunListesi");
     const noktalar = document.querySelectorAll(".dot-btn");
-    if (!urunListesi) return;
+    if (!urunListesi) {
+        return;
+    }
 
     urunListesi.scrollLeft = sira * urunListesi.clientWidth;
 
-    noktalar.forEach(function (nokta, index) {
-        if (index === sira) {
-            nokta.classList.add("active");
-        } else {
-            nokta.classList.remove("active");
-        }
+    noktalar.forEach(function (nokta, indeks) {
+        nokta.classList.toggle("active", indeks === sira);
     });
 }
 
@@ -52,29 +37,21 @@ function kategoriFiltrele(kategori, tiklananButon) {
     const kartlar = document.querySelectorAll(".menu-kart");
     const butonlar = document.querySelectorAll(".filter-tab");
 
-    butonlar.forEach(function (btn) {
-        btn.classList.remove("active");
+    butonlar.forEach(function (buton) {
+        buton.classList.remove("active");
     });
     tiklananButon.classList.add("active");
 
     kartlar.forEach(function (kart) {
         const kartKategorisi = kart.getAttribute("data-kategori");
-        if (kategori === "all" || kartKategorisi === kategori) {
-            kart.classList.remove("d-none");
-        } else {
-            kart.classList.add("d-none");
-        }
+        const gosterilecek = kategori === "all" || kartKategorisi === kategori;
+        kart.classList.toggle("d-none", !gosterilecek);
     });
 }
 
 function durumGoster(eleman, gecerliMi) {
-    if (gecerliMi) {
-        eleman.classList.remove("is-invalid");
-        eleman.classList.add("is-valid");
-    } else {
-        eleman.classList.remove("is-valid");
-        eleman.classList.add("is-invalid");
-    }
+    eleman.classList.toggle("is-valid", gecerliMi);
+    eleman.classList.toggle("is-invalid", !gecerliMi);
 }
 
 const rezervasyonFormu = document.getElementById("rezervasyonFormu");
@@ -99,35 +76,20 @@ if (rezervasyonFormu) {
         const epostaDegeri = epostaInput.value.trim();
         const tarihDegeri = tarihInput.value;
 
-        let formGecerli = true;
+        const adSoyadGecerli = adSoyadDegeri.length >= 3 && adSoyadDegeri.length <= 50;
+        const telefonGecerli = telefonDegeri.length >= 10 && telefonDegeri.length <= 11;
+        const epostaGecerli = epostaDegeri !== ""
+            && epostaDegeri.length <= 80
+            && epostaDegeri.includes("@")
+            && epostaDegeri.includes(".");
+        const tarihGecerli = tarihDegeri !== "";
 
-        if (adSoyadDegeri.length < 3 || adSoyadDegeri.length > 50) {
-            durumGoster(adSoyadInput, false);
-            formGecerli = false;
-        } else {
-            durumGoster(adSoyadInput, true);
-        }
+        durumGoster(adSoyadInput, adSoyadGecerli);
+        durumGoster(telefonInput, telefonGecerli);
+        durumGoster(epostaInput, epostaGecerli);
+        durumGoster(tarihInput, tarihGecerli);
 
-        if (telefonDegeri.length < 10 || telefonDegeri.length > 11) {
-            durumGoster(telefonInput, false);
-            formGecerli = false;
-        } else {
-            durumGoster(telefonInput, true);
-        }
-
-        if (epostaDegeri === "" || epostaDegeri.length > 80 || !epostaDegeri.includes("@") || !epostaDegeri.includes(".")) {
-            durumGoster(epostaInput, false);
-            formGecerli = false;
-        } else {
-            durumGoster(epostaInput, true);
-        }
-
-        if (tarihDegeri === "") {
-            durumGoster(tarihInput, false);
-            formGecerli = false;
-        } else {
-            durumGoster(tarihInput, true);
-        }
+        const formGecerli = adSoyadGecerli && telefonGecerli && epostaGecerli && tarihGecerli;
 
         if (!formGecerli) {
             olay.preventDefault();

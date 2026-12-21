@@ -4,54 +4,29 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-if (isset($_POST["adSoyad"])) {
-    $adSoyad = htmlspecialchars(trim($_POST["adSoyad"]));
-} else {
-    $adSoyad = "";
-}
-
-if (isset($_POST["telefon"])) {
-    $telefon = htmlspecialchars(trim($_POST["telefon"]));
-} else {
-    $telefon = "";
-}
-
-if (isset($_POST["eposta"])) {
-    $eposta = htmlspecialchars(trim($_POST["eposta"]));
-} else {
-    $eposta = "";
-}
-
-if (isset($_POST["kisiSayisi"])) {
-    $kisiSayisi = htmlspecialchars(trim($_POST["kisiSayisi"]));
-} else {
-    $kisiSayisi = "";
-}
-
-if (isset($_POST["tarih"])) {
-    $tarih = htmlspecialchars(trim($_POST["tarih"]));
-} else {
-    $tarih = "";
-}
-
-if (isset($_POST["saat"])) {
-    $saat = htmlspecialchars(trim($_POST["saat"]));
-} else {
-    $saat = "";
-}
-
-if (isset($_POST["notlar"])) {
-    $notlar = htmlspecialchars(trim($_POST["notlar"]));
-} else {
-    $notlar = "";
-}
+$adSoyad = isset($_POST["adSoyad"]) ? htmlspecialchars(trim($_POST["adSoyad"])) : "";
+$telefon = isset($_POST["telefon"]) ? htmlspecialchars(trim($_POST["telefon"])) : "";
+$eposta = isset($_POST["eposta"]) ? htmlspecialchars(trim($_POST["eposta"])) : "";
+$kisiSayisi = isset($_POST["kisiSayisi"]) ? htmlspecialchars(trim($_POST["kisiSayisi"])) : "";
+$tarih = isset($_POST["tarih"]) ? htmlspecialchars(trim($_POST["tarih"])) : "";
+$saat = isset($_POST["saat"]) ? htmlspecialchars(trim($_POST["saat"])) : "";
+$notlar = isset($_POST["notlar"]) ? htmlspecialchars(trim($_POST["notlar"])) : "";
 
 if ($adSoyad === "" || $telefon === "" || $eposta === "" || $tarih === "") {
     header("Location: index.html#rezervasyon");
     exit;
 }
 
-$kayitSatiri = date("Y-m-d H:i") . " | " . $adSoyad . " | " . $telefon . " | " . $eposta . " | " . $kisiSayisi . " | " . $tarih . " | " . $saat . " | " . $notlar . PHP_EOL;
+$kayitSatiri = implode(" | ", [
+    date("Y-m-d H:i"),
+    $adSoyad,
+    $telefon,
+    $eposta,
+    $kisiSayisi,
+    $tarih,
+    $saat,
+    $notlar,
+]) . PHP_EOL;
 file_put_contents("rezervasyonlar.txt", $kayitSatiri, FILE_APPEND);
 ?>
 <!DOCTYPE html>
@@ -65,8 +40,8 @@ file_put_contents("rezervasyonlar.txt", $kayitSatiri, FILE_APPEND);
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container page-shell py-5 d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-    <main class="w-100" style="max-width: 640px;">
+  <div class="container page-shell py-5 d-flex justify-content-center align-items-center confirmation-shell">
+    <main class="w-100 intro-content">
       <section class="section-card glass-panel p-4 p-md-5 d-flex flex-column gap-4">
         <div class="text-center d-flex flex-column gap-2">
           <span class="badge text-bg-success align-self-center px-3 py-2 rounded-pill">Rezervasyon Alındı</span>

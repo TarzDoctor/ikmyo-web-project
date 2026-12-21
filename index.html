@@ -13,14 +13,16 @@
     <header class="site-header glass-panel px-3 px-md-4 py-2">
       <nav class="navbar navbar-expand-md p-0">
         <div class="container-fluid p-0 gap-3">
-          <a href="index.html" class="navbar-brand fw-bold m-0">Mavi Bahçe</a>
+          <a href="index.html" class="navbar-brand m-0">
+            <img src="img/logo.png" alt="Mavi Bahçe" class="site-logo">
+          </a>
 
           <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menüyü Aç/Kapat">
             <span class="navbar-toggler-icon"></span>
           </button>
 
           <div class="collapse navbar-collapse justify-content-between gap-3 pt-2 pt-md-0" id="mainNav">
-            <ul class="navbar-nav mx-auto gap-2 gap-md-4 align-items-md-center">
+            <ul class="navbar-nav me-auto ms-md-3 gap-2 gap-md-4 align-items-md-center">
               <li class="nav-item"><a href="index.html" class="nav-link active">Ana Sayfa</a></li>
               <li class="nav-item"><a href="menu.html" class="nav-link">Menü</a></li>
               <li class="nav-item"><a href="hakkimizda.html" class="nav-link">Hakkımızda</a></li>
@@ -79,7 +81,7 @@
                 <h3 class="card-title product-title mb-0">Trüflü Risotto</h3>
                 <p class="card-text product-desc mb-0">Kremalı Arborio pirinci, siyah trüf yağı ve parmesan</p>
               </div>
-              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Trüflü Risotto', '340 ₺', 'Ağır ateşte sebze suyuyla pişirilen Arborio pirinci, taze rendelenmiş 24 aylık parmesan ve siyah trüf yağı ile servis edilir.')">340 ₺</button>
+              <span class="price-badge">340 ₺</span>
             </article>
           </div>
 
@@ -92,7 +94,7 @@
                 <h3 class="card-title product-title mb-0">Izgara Somon</h3>
                 <p class="card-text product-desc mb-0">Kuşkonmaz, limonlu tereyağı sos ve fırın bebek patates</p>
               </div>
-              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Izgara Somon', '420 ₺', 'Dışı çıtır içi sulu mühürlenmiş Norveç somonu, ızgara kuşkonmaz ve aromatik limonlu tereyağı sosu ile.')">420 ₺</button>
+              <span class="price-badge">420 ₺</span>
             </article>
           </div>
 
@@ -105,7 +107,7 @@
                 <h3 class="card-title product-title mb-0">Burrata Salata</h3>
                 <p class="card-text product-desc mb-0">Renkli kiraz domates, fesleğen pesto ve balzamik glaze</p>
               </div>
-              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('Burrata Salata', '290 ₺', 'Günlük taze İtalyan burrata peyniri, tatlı kiraz domatesler, çam fıstıklı pesto ve yıllandırılmış balzamik sos.')">290 ₺</button>
+              <span class="price-badge">290 ₺</span>
             </article>
           </div>
 
@@ -118,7 +120,7 @@
                 <h3 class="card-title product-title mb-0">San Sebastian</h3>
                 <p class="card-text product-desc mb-0">Sıcak Belçika çikolata sosu ve taze orman meyveleri</p>
               </div>
-              <button type="button" class="btn btn-teal btn-sm px-4 py-2" onclick="urunDetayGoster('San Sebastian', '210 ₺', 'Karamelize dış yüzeyi ve akışkan kremamsı iç dokusuyla fırından taze çıkan cheesecake, sıcak çikolata sosuyla.')">210 ₺</button>
+              <span class="price-badge">210 ₺</span>
             </article>
           </div>
         </div>
@@ -129,19 +131,17 @@
           <button type="button" class="dot-btn" onclick="urunGoster(2)"></button>
           <button type="button" class="dot-btn" onclick="urunGoster(3)"></button>
         </div>
-
-        <div id="detayPaneli"></div>
       </section>
 
       <section id="rezervasyon" class="section-card glass-panel reservation-section p-3 p-md-4 p-lg-5 d-flex flex-column gap-4">
         <div class="d-flex flex-column align-items-center text-center gap-2">
           <h2 class="section-heading mb-0">Masa Rezervasyonu</h2>
-          <p class="hero-desc mb-0" style="max-width: 560px;">
+          <p class="hero-desc mb-0 reservation-intro">
             Sevdiklerinizle keyifli bir akşam için masanızı hemen ayırtın. Talebiniz onaylandığında size bilgi vereceğiz.
           </p>
         </div>
 
-        <form id="rezervasyonFormu" action="islem.php" method="POST" class="row g-3 mx-auto w-100" style="max-width: 820px;" novalidate>
+        <form id="rezervasyonFormu" action="islem.php" method="POST" class="row g-3 mx-auto w-100 wide-content" novalidate>
           <div class="col-12 col-md-6 d-flex flex-column gap-1">
             <label for="res-name" class="form-label fw-semibold small mb-0">Ad Soyad *</label>
             <input type="text" id="res-name" name="adSoyad" class="form-control glass-input" maxlength="50" placeholder="Örn. Ayşe Yılmaz">

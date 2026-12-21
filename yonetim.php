@@ -12,17 +12,8 @@ if (isset($_GET["cikis"])) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["giris"])) {
-    if (isset($_POST["kullanici"])) {
-        $kullanici = trim($_POST["kullanici"]);
-    } else {
-        $kullanici = "";
-    }
-
-    if (isset($_POST["sifre"])) {
-        $sifre = trim($_POST["sifre"]);
-    } else {
-        $sifre = "";
-    }
+    $kullanici = isset($_POST["kullanici"]) ? trim($_POST["kullanici"]) : "";
+    $sifre = isset($_POST["sifre"]) ? trim($_POST["sifre"]) : "";
 
     if ($kullanici === "admin" && $sifre === "1234") {
         $_SESSION["yonetici"] = true;
@@ -33,58 +24,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["giris"])) {
     }
 }
 
-if (isset($_SESSION["yonetici"]) && $_SESSION["yonetici"] === true) {
-    $girisYapildi = true;
-} else {
-    $girisYapildi = false;
-}
+$girisYapildi = isset($_SESSION["yonetici"]) && $_SESSION["yonetici"] === true;
 
 if ($girisYapildi && $_SERVER["REQUEST_METHOD"] === "POST") {
     if (isset($_POST["ekle"])) {
-        if (isset($_POST["adSoyad"])) {
-            $adSoyad = htmlspecialchars(trim($_POST["adSoyad"]));
-        } else {
-            $adSoyad = "";
-        }
-
-        if (isset($_POST["telefon"])) {
-            $telefon = htmlspecialchars(trim($_POST["telefon"]));
-        } else {
-            $telefon = "";
-        }
-
-        if (isset($_POST["eposta"])) {
-            $eposta = htmlspecialchars(trim($_POST["eposta"]));
-        } else {
-            $eposta = "";
-        }
-
-        if (isset($_POST["kisiSayisi"])) {
-            $kisiSayisi = htmlspecialchars(trim($_POST["kisiSayisi"]));
-        } else {
-            $kisiSayisi = "2";
-        }
-
-        if (isset($_POST["tarih"])) {
-            $tarih = htmlspecialchars(trim($_POST["tarih"]));
-        } else {
-            $tarih = "";
-        }
-
-        if (isset($_POST["saat"])) {
-            $saat = htmlspecialchars(trim($_POST["saat"]));
-        } else {
-            $saat = "19:00";
-        }
-
-        if (isset($_POST["notlar"])) {
-            $notlar = htmlspecialchars(trim($_POST["notlar"]));
-        } else {
-            $notlar = "";
-        }
+        $adSoyad = isset($_POST["adSoyad"]) ? htmlspecialchars(trim($_POST["adSoyad"])) : "";
+        $telefon = isset($_POST["telefon"]) ? htmlspecialchars(trim($_POST["telefon"])) : "";
+        $eposta = isset($_POST["eposta"]) ? htmlspecialchars(trim($_POST["eposta"])) : "";
+        $kisiSayisi = isset($_POST["kisiSayisi"]) ? htmlspecialchars(trim($_POST["kisiSayisi"])) : "2";
+        $tarih = isset($_POST["tarih"]) ? htmlspecialchars(trim($_POST["tarih"])) : "";
+        $saat = isset($_POST["saat"]) ? htmlspecialchars(trim($_POST["saat"])) : "19:00";
+        $notlar = isset($_POST["notlar"]) ? htmlspecialchars(trim($_POST["notlar"])) : "";
 
         if ($adSoyad !== "" && $telefon !== "" && $eposta !== "" && $tarih !== "") {
-            $yeniSatir = date("Y-m-d H:i") . " | " . $adSoyad . " | " . $telefon . " | " . $eposta . " | " . $kisiSayisi . " | " . $tarih . " | " . $saat . " | " . $notlar . PHP_EOL;
+            $yeniSatir = implode(" | ", [
+                date("Y-m-d H:i"),
+                $adSoyad,
+                $telefon,
+                $eposta,
+                $kisiSayisi,
+                $tarih,
+                $saat,
+                $notlar,
+            ]) . PHP_EOL;
             file_put_contents($dosya, $yeniSatir, FILE_APPEND);
             $bilgi = "Yeni rezervasyon başarıyla eklendi.";
         } else {
@@ -133,7 +95,7 @@ if ($girisYapildi && file_exists($dosya)) {
 <body>
   <div class="container page-shell py-4 d-flex flex-column gap-4">
     <?php if (!$girisYapildi): ?>
-      <main class="mx-auto w-100 my-auto" style="max-width: 440px;">
+      <main class="mx-auto w-100 my-auto login-content">
         <section class="section-card glass-panel p-4 p-md-5 d-flex flex-column gap-3">
           <div class="text-center">
             <h1 class="section-heading mb-1">Yönetim Paneli</h1>
@@ -162,7 +124,10 @@ if ($girisYapildi && file_exists($dosya)) {
       </main>
     <?php else: ?>
       <header class="site-header glass-panel px-4 py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <span class="fw-bold fs-5">Mavi Bahçe — Yönetim Paneli</span>
+        <div class="d-flex align-items-center gap-3">
+          <img src="img/logo.png" alt="Mavi Bahçe" class="site-logo">
+          <span class="fw-semibold text-secondary small">Yönetim Paneli</span>
+        </div>
         <div class="d-flex gap-2">
           <a href="index.html" class="btn btn-glass btn-sm px-3 py-2">Siteye Dön</a>
           <a href="yonetim.php?cikis=1" class="btn btn-danger btn-sm rounded-pill px-3 py-2">Çıkış Yap</a>
@@ -253,20 +218,19 @@ if ($girisYapildi && file_exists($dosya)) {
                 </thead>
                 <tbody>
                   <?php foreach ($kayitlar as $indeks => $satir): ?>
-                    <?php $parca = explode(" | ", $satir); ?>
                     <?php
-                        $date = date("d-m-y",strtotime($parca[6]));
-                        $now = date("d-m-y");
-
+                      $parca = explode(" | ", $satir);
+                      $kayitGunu = date("d-m-y", strtotime($parca[6]));
+                      $bugun = date("d-m-y");
                     ?>
-                    <?php if ($date <= $now): ?>
+                    <?php if ($kayitGunu <= $bugun): ?>
                     <tr>
-                      <td class="fw-semibold"><?php if (isset($parca[1])) { echo $parca[1]; } ?></td>
-                      <td><?php if (isset($parca[2])) { echo $parca[2]; } ?></td>
-                      <td><?php if (isset($parca[3])) { echo $parca[3]; } ?></td>
-                      <td><?php if (isset($parca[4])) { echo $parca[4]; } ?></td>
-                      <td><?php if (isset($parca[5])) { echo $parca[5]; } ?> <?php if (isset($parca[6])) { echo $parca[6]; } ?></td>
-                      <td><?php if (isset($parca[7])) { echo $parca[7]; } else { echo "-"; } ?></td>
+                      <td class="fw-semibold"><?= isset($parca[1]) ? $parca[1] : "" ?></td>
+                      <td><?= isset($parca[2]) ? $parca[2] : "" ?></td>
+                      <td><?= isset($parca[3]) ? $parca[3] : "" ?></td>
+                      <td><?= isset($parca[4]) ? $parca[4] : "" ?></td>
+                      <td><?= isset($parca[5]) ? $parca[5] : "" ?> <?= isset($parca[6]) ? $parca[6] : "" ?></td>
+                      <td><?= isset($parca[7]) ? $parca[7] : "-" ?></td>
 
                       <td class="text-end">
                         <form method="POST" class="d-inline">
